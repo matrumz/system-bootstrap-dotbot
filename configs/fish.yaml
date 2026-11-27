@@ -6,5 +6,11 @@
 - shell:
     - command: bash scripts/fish.install
       description: Install fish
+    - link:
+        ~/.config/fish:
+          path: dotfiles/sqliterc
+          backup: true
+          create: true
+          relink: true
     - command: sudo chsh -s /usr/bin/fish $(whoami)
       description: Set fish as default shell
