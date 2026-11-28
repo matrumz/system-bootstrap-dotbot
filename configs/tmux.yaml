@@ -4,11 +4,11 @@
       stderr: true
       stdin: true
 - shell:
-    - command: bash scripts/tmux.install
-      description: Install tmux
+  - command: bash scripts/tmux.install
+    description: Install tmux
 - link:
-  ~/.config/tmux:
-    path: dotfiles/tmux.conf
-    backup: true
-    create: true
-    relink: true
+    ~/.config/tmux:
+      path: dotfiles/tmux
+      backup: true
+      create: true
+      relink: true

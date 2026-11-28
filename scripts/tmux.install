@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+local_dir="$(realpath "$(dirname "${BASH_SOURCE[0]}")")"
+source "$local_dir/os.lib"
+
+os_id=$(os_id)
+os_version_id=$(os_version_id)
+
+case "$os_id" in
+	"$os_id_ubuntu")
+		sudo apt install --yes tmux
+		;;
+	"$os_id_debian" | "$os_id_raspbian")
+		case "$os_version_id" in
+			"11" | "12" | "13")
+				sudo apt install --yes tmux
+				;;
+			*)
+				echo "UNKNOWN DEBIAN VERSION FOR TMUX INSTALL: $os_version_id"
+				exit 1
+		esac
+		;;
+	*)
+		echo "UNKNOWN PLATFORM FOR TMUX INSTALL: $os_id"
+		exit 1
+		;;
+esac
